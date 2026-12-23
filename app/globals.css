@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* PaidUp design tokens. Components use these names, never raw colours. */
+@theme {
+  --font-sans: "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Type scale. The size also carries its line height and tracking. */
+  --text-meta: 0.75rem;       --text-meta--line-height: 1rem;
+  --text-label: 0.8125rem;    --text-label--line-height: 1.125rem;
+  --text-body: 0.875rem;      --text-body--line-height: 1.3125rem;
+  --text-section: 0.9375rem;  --text-section--line-height: 1.25rem;
+  --text-title: 1.5rem;       --text-title--line-height: 1.875rem;  --text-title--letter-spacing: -0.02em;
+  --text-figure: 1.375rem;    --text-figure--line-height: 1.75rem;  --text-figure--letter-spacing: -0.04em;
+  --text-amount: 2.25rem;     --text-amount--line-height: 2.5rem;   --text-amount--letter-spacing: -0.05em;
+
+  /* Neutrals */
+  --color-canvas: #f5f5f0;
+  --color-sidebar: #eeeee7;
+  --color-surface: #ffffff;
+  --color-wash: #fafaf7;
+  --color-ink: #172b29;
+  --color-muted: #5b6863;     /* the readable version of #75807b */
+  --color-faint: #75807b;     /* icons and marks only: too light for small text */
+  --color-line: #e6e8e2;
+  --color-line-strong: #cfd4cb;
+
+  /* Teal acts and confirms. Amber waits. Red needs fixing. */
+  --color-accent: #27816b;
+  --color-accent-dark: #1c6352;
+  --color-accent-soft: #e9f3ef;
+  --color-good: #27816b;
+  --color-warn: #8a5a14;
+  --color-warn-mark: #d69b48;
+  --color-warn-soft: #fbf3e4;
+  --color-bad: #a93b2c;
+  --color-bad-soft: #faece8;
+
+  --radius-control: 6px;
+  --radius-panel: 8px;
+  --shadow-pop: 0 1px 2px rgb(23 43 41 / 0.08), 0 18px 44px -8px rgb(23 43 41 / 0.24);
+
+  --animate-fade: fade 140ms ease-out;
+  --animate-rise: rise 180ms cubic-bezier(0.2, 0.8, 0.3, 1);
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes rise { from { opacity: 0; translate: 0 10px; } }
+}
+
+@layer base {
+  * { border-color: var(--color-line); }
+  html { color-scheme: light; }
+  body { background: var(--color-canvas); color: var(--color-ink); font-family: var(--font-sans); font-size: var(--text-body); line-height: var(--text-body--line-height); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  button, [role="button"], summary, select, label:has(input[type="checkbox"], input[type="radio"]) { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  ::selection { background: #cfe6dd; }
+}
+/* Money, references and dates that line up in columns. */
+@utility fig { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }
